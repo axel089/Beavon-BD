@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles.css"
+        ],
+        "createdAt": "2026-12-24T08:23:06.644Z",
+        "reason": "Claude: es .cm-cursor, el cursor de texto del editor SQL, no una tarjeta"
+      }
+    ]
+  }
+}

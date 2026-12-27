@@ -1,0 +1,7 @@
+.shead h2.pj { font-size: 14px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.pj-back { flex: none; display: flex; align-items: center; gap: 8px; height: 30px; margin: 0 8px 6px; padding: 0 8px; border-radius: 8px; color: var(--text2); font-size: 13px } .pj-back:hover { background: var(--hover); color: var(--text) }
+.node .from { flex: 0 1 auto; margin-left: auto; min-width: 48px; font-size: 12.5px; font-weight: 400; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .node .from.miss { flex: none } .node:has(.from.miss) .badge { opacity: .5 } .node:has(.from.miss) .main { padding-left: 24px }
+.home h1 { overflow-wrap: anywhere } .home h1 .logo { flex: none } .pj-ops { display: flex; flex-wrap: wrap; gap: 8px }
+.pjs { margin-top: 30px } .pjs h2 { font-size: 14px; font-weight: 600; margin-bottom: 10px }
+.pjs ul li { display: flex; align-items: center } .home .pjs li .ib { flex: none; width: 30px; height: 30px; padding: 0; margin: 0 6px; justify-content: center } .home .pjs li .ib + .ib { margin-left: -6px } .home .pjs li > button:first-child { min-width: 0 } .home .pjs li .pinned { background: none; color: var(--accent-t, var(--accent)) } .pjs .pinned svg { fill: currentColor }
+.pj-pick { max-height: min(46vh, 380px) } .pj-srv { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 7px } .pj-srv b { font-weight: 600; overflow-wrap: anywhere } .pj-pick [role=group] .check { margin-left: 29px } .pj-pick .check .badge { margin-right: 9px }

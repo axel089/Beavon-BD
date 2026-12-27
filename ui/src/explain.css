@@ -1,0 +1,22 @@
+.plan { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line) }
+.plan > header { flex: none; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px }
+.plan > header > .dim { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums }
+.plan-body { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 20px; display: grid; gap: 12px; align-content: start; grid-template-columns: minmax(0, 1fr) }
+.plan-sql { margin: 0; font: 12.5px/1.6 var(--mono); color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text }
+.tips-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px }
+.tips-list li { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--field); animation: unfold .2s var(--ease) } .tips-list li > svg { flex: none; margin-top: 1px; color: var(--text3) }
+.tips-list .index > svg { color: var(--mark) } .tips-list .warn > svg { color: var(--danger-t) } .tips-list .ok > svg { color: var(--ok) }
+.tips-list li > div { flex: 1; min-width: 0; display: grid; gap: 3px } .tips-list b { font-weight: 600 } .tips-list p { max-width: 90ch; user-select: text; overflow-wrap: anywhere }
+.plan-do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px } .plan-do .code { flex: 1 1 300px; margin: 0; padding: 6px 10px; background: var(--bg) }
+.plan-view { display: flex; align-items: center; gap: 12px; margin-top: 4px }
+.plan .raw { max-height: none; margin: 0; white-space: pre; overflow-x: auto }
+.steps td { vertical-align: top; height: auto; padding: 8px 10px } .steps th:first-child, .steps td:first-child { padding-left: 4px } .steps .num { white-space: nowrap }
+.steps .hot { background: var(--tint) } .steps .hot:hover { background: var(--tint) !important } .steps .hot td:first-child { border-radius: 8px 0 0 8px } .steps .hot td:last-child { border-radius: 0 8px 8px 0 } .steps .hot .tag { background: var(--accent); color: #fff }
+.step { display: grid; gap: 2px; padding-left: calc(var(--d) * 20px + 6px); background: repeating-linear-gradient(90deg, transparent 0 10px, var(--line2) 10px 11px, transparent 11px 20px) no-repeat 0 0 / calc(var(--d) * 20px) 100% }
+.step p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px } .step code { font: 12.5px var(--mono); color: var(--text2) } .step small { color: var(--text3); font-size: 12.5px; overflow-wrap: anywhere; user-select: text }
+.share { width: 130px; white-space: nowrap; font-variant-numeric: tabular-nums } .share i { display: inline-block; vertical-align: middle; width: 64px; height: 6px; margin-right: 8px; border-radius: 3px; background: var(--press); overflow: hidden } .share u { display: block; height: 100%; border-radius: 3px; background: var(--text3) } .hot .share u { background: var(--accent) }
+.composer { container-type: inline-size }
+@container (max-width: 780px) { .cfoot .btn.ghost { font-size: 0; gap: 0; padding: 0 9px } }
+@media (max-width: 960px) { .share i { display: none } .share { width: auto } }
+@media (max-height: 640px) { .sql:has(.plan) .composer { max-height: 130px } }
+@media (prefers-reduced-motion: reduce) { .tips-list li { animation: none } }

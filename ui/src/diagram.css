@@ -1,0 +1,29 @@
+/* Diagrama */
+.canvas { position: relative; flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--line); background: var(--bg) radial-gradient(var(--line2) .8px, transparent 1px); background-size: 20px 20px; cursor: grab; touch-action: none; outline: none } .canvas.panning { cursor: grabbing } .canvas.wiring, .canvas.wiring * { cursor: crosshair }
+.plane { position: absolute; left: 0; top: 0; transform-origin: 0 0 } /* Al arrastrar, el plano se mueve como una sola capa ya pintada */ .panning .plane { will-change: transform } .glide .plane { transition: transform .22s var(--ease) } .edges { position: absolute; overflow: visible; left: 0; top: 0 }
+.edge .hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer } .line { fill: none; stroke: var(--text3); stroke-width: 1.4; pointer-events: none } .edge:hover .line, .edge.on .line, .wire { stroke: var(--mark); stroke-width: 2 } .wire { stroke-dasharray: 5 4 }
+.edge text { font: 500 11px var(--ui); fill: var(--text2); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; pointer-events: none } .edge.on text { fill: var(--accent-t) }
+
+.uml { position: absolute; contain: layout style; background: var(--raised); border: 1px solid var(--line2); border-radius: 10px; box-shadow: var(--shadow); padding-bottom: 5px; cursor: default; transition: border-color .12s, box-shadow .12s, opacity .16s }
+/* De lejos: nombre grande y rayas en lugar de campos */
+.uml.far { box-shadow: none } .uml.far header { height: 47px; padding-left: 10px } .uml.far header b { font-size: 24px; margin: 0 } .uml.far header > svg { display: none }
+.bars { background: repeating-linear-gradient(var(--line2) 0 5px, transparent 5px 28px) 12px 14px / 170px 100% no-repeat; clip-path: inset(0 0 10px) }
+.uml:hover { z-index: 1 } .uml.on { border-color: var(--mark); z-index: 2 } .uml.drop { border-color: var(--mark); box-shadow: 0 0 0 3px var(--tint) } .uml.faded { opacity: .28 }
+.uml header { display: flex; align-items: center; gap: 2px; height: 37px; padding: 0 5px 0 11px; border-bottom: 1px solid var(--line); background: var(--side); border-radius: 9px 9px 0 0; cursor: move }
+.uml header b { flex: 1; margin-left: 6px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .uml header > svg { color: var(--text2) }
+.uml .ib { width: 24px; height: 24px; transition: opacity .12s } .uml header .ib { opacity: .55 } .uml:hover header .ib, .uml.on header .ib, .uml header .ib:focus-visible { opacity: 1 }
+
+.attr { position: relative; height: 28px } .attr:hover { background: var(--hover) } .attr.drop { background: var(--tint) }
+.attr > button:not(.ib) { display: flex; align-items: center; gap: 6px; width: 100%; height: 100%; padding: 0 14px 0 8px; font-size: 13px }
+.attr .mark { flex: none; width: 15px; display: grid; place-items: center; color: var(--accent-t); background: none } .attr .an { flex: 1 1 auto; min-width: 40px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .attr .an i { color: var(--accent-t); font-style: normal; margin-left: 1px }
+.attr .at { flex: 0 1 auto; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11.5px var(--mono); color: var(--text3) }
+.attr > .ib { position: absolute; right: 12px; top: 2px; opacity: 0 } .attr:hover > .ib, .attr:focus-within > .ib { opacity: 1 } .wiring .attr > .ib { opacity: 0 } .attr:hover > button:not(.ib), .attr:focus-within > button:not(.ib) { padding-right: 40px }
+/* El punto se ve siempre, tenue, y crece al acercarse: es la única pista de que se puede tirar de él */
+.port { position: absolute; right: -11px; top: 3px; width: 22px; height: 22px; display: grid; place-items: center; cursor: crosshair; z-index: 3 }
+.port::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--raised); border: 2px solid var(--text3); opacity: .35; transform: scale(.7); transition: opacity .14s, transform .14s var(--ease) } .uml:hover .port::after { opacity: 1; transform: none } .port:hover::after { border-color: var(--mark); background: var(--mark); transform: scale(1.35) }
+
+.umlbar, .hintbar { position: absolute; bottom: 14px; display: flex; align-items: center; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); cursor: default; z-index: 4 }
+.umlbar { right: 14px; padding: 3px } .umlbar > button:not(.ib) { min-width: 50px; height: 30px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; border-radius: 8px } .umlbar > button:hover { background: var(--hover) }
+.hintbar { left: 14px; max-width: calc(100% - 230px); gap: 10px; padding: 5px 5px 5px 12px; min-height: 38px; font-size: 13px; color: var(--text2); animation: hint-in .18s var(--ease) } .hintbar b { color: var(--text) } .hintbar > span { padding-right: 4px } .hintbar .btn { height: 28px }
+@keyframes hint-in { from { opacity: 0; transform: translateY(6px) } }
+.idle.over { position: absolute; inset: 0; margin: auto; height: max-content; pointer-events: none }

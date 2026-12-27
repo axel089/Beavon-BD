@@ -1,0 +1,14 @@
+.view:has(> .lib) { position: relative }
+.lib { flex: none; width: 330px; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); background: var(--side); animation: lib-in .2s var(--ease) }
+@keyframes lib-in { from { opacity: 0; transform: translateX(14px) } }
+.lib header { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 10px 8px }
+.lib-find { flex: none; display: grid; gap: 8px; padding: 0 10px 10px } .lib-find .check { font-size: 13px }
+.lib ul { flex: 1; min-height: 0; overflow: auto; padding: 0 6px 10px; margin: 0; list-style: none; border-top: 1px solid var(--line) }
+.lib li { position: relative; border-radius: 9px; transition: background .12s } .lib li:is(:hover, :focus-within) { background: var(--hover) } .lib li.hint { padding: 10px; color: var(--text3); font-size: 13px }
+.lib-use { display: grid; gap: 3px; width: 100%; padding: 9px 9px 8px; text-align: left; border-radius: 9px } .lib-use > * { min-width: 0 } .lib-use b { font-weight: 600; overflow-wrap: anywhere }
+.lib-use code { font: 12.5px/1.5 var(--mono); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; white-space: pre-wrap }
+.lib-use small { color: var(--text3); font-size: 12.5px; font-variant-numeric: tabular-nums } .lib-bad { color: var(--danger-t); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.lib-ops { position: absolute; top: 5px; right: 5px; display: flex; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--line); opacity: 0; transition: opacity .12s } .lib li:is(:hover, :focus-within) .lib-ops { opacity: 1 }
+@media (max-width: 1100px) { .lib { position: absolute; inset: 0 0 0 auto; z-index: 6; box-shadow: var(--pop) } }
+@media (prefers-reduced-motion: reduce) { .lib { animation: none } }
+[data-motion='off'] .lib { animation: none }

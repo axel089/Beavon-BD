@@ -1,0 +1,21 @@
+.ai { flex: none; max-height: 48%; display: flex; flex-direction: column; margin-bottom: 10px; border-radius: 14px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; transition: border-color .15s }
+.ai:focus-within { border-color: var(--line2) }
+.ai-ask { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 13px }
+.ai-ask > svg { flex: none; color: var(--mark) }
+.ai-ask input { flex: 1; min-width: 0; height: 30px; padding: 0 4px; border: 0; background: none; box-shadow: none; outline: none }
+.ai-wait { display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.ai-out { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 0; border-top: 1px solid var(--line); animation: unfold .2s var(--ease) }
+.ai-out > * { flex: none; min-width: 0 }
+.ai-out .code { max-height: 110px }
+.ai-text { white-space: pre-wrap; user-select: text; max-width: 80ch }
+.ai-risk { display: flex; align-items: center; gap: 9px }
+.ai-risk svg { flex: none; color: var(--danger-t) }
+.ai-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 12px; background: var(--raised) }
+.ai-key, .ai-btns { display: flex; gap: 6px }
+.ai-key input { width: 200px }
+.ai-key input.ai-url { width: 240px }
+.ai-model { flex: none; display: flex; align-items: center; gap: 6px }
+.ai-model .combo { width: 220px }
+.ai-path { display: block; margin-top: 3px; overflow-wrap: anywhere; font: 12px/1.5 var(--mono) }
+@media (max-width: 900px) { .ai-ask .btn.ghost { padding: 0 8px } .ai-by { display: none } }
+@media (max-height: 640px) { .ai { max-height: 62% } }

@@ -1,0 +1,28 @@
+/* Versiones */
+.vers { flex-direction: row }
+.vside { flex: none; min-width: 0; max-width: 48%; display: flex; flex-direction: column; background: var(--side); border-right: 1px solid var(--line) } .vside > header { display: flex; align-items: center; gap: 4px; padding: 10px 10px 8px 16px } .vside h2 { flex: 1; font-size: 14px }
+.vside ol { flex: 1; min-height: 0; overflow: auto; list-style: none; padding: 0 8px 12px } .vside > .btn { margin: 6px 8px; white-space: normal; height: auto; min-height: 30px; text-align: center } .vside > .note { margin: 8px }
+.vside li { position: relative; border-radius: 10px; transition: background .12s } .vside li:hover { background: var(--hover) } .vside li.on { background: var(--press) }
+.vside li::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: var(--line2) } .vside li:first-child::before { top: 18px } .vside li:last-child::before { bottom: calc(100% - 18px) }
+.vside li::after { content: ''; position: absolute; left: 10px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--side); border: 2px solid var(--text3) } .vside li.on::after { background: var(--mark); border-color: var(--mark) } .vside li.live::after { border-color: var(--blue); background: var(--blue) }
+.ver { width: 100%; display: grid; justify-items: start; gap: 1px; padding: 8px 34px 9px 30px; border-radius: 10px; font-size: 13px; color: var(--text2) } .ver > * { max-width: 100%; overflow-wrap: anywhere } .ver b { color: var(--text); font-size: 14px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.ver time { color: var(--text3); font-size: 12.5px; font-variant-numeric: tabular-nums } .ver span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden } .ver .bad { color: var(--danger-t) } .ver q { quotes: none; color: var(--text3); white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden } .ver .tag { font-style: normal; font-size: 12px; margin-top: 4px }
+.vside li > .ib { position: absolute; right: 4px; top: 5px; width: 26px; height: 26px; opacity: 0; transition: opacity .12s } .vside li:hover > .ib, .vside li:focus-within > .ib, .vside li.on > .ib { opacity: 1 }
+.vmain { flex: 1; min-width: 0; container-type: inline-size; display: flex; flex-direction: column }
+.vbar { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 12px 16px 10px } .vbar .field { flex: 1 1 0; min-width: 0 } .vbar .sel { width: 100% }
+.vtools { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 16px 10px; border-bottom: 1px solid var(--line) }
+.vbody { padding-top: 10px } .vbody > .note { margin-bottom: 10px } .vbody > .idle { margin-top: 12vh } .vbody > .skel { padding-inline: 0 }
+.objs { list-style: none; padding: 0 } .objs > li { border-bottom: 1px solid var(--line) } .objs > li > div:first-child { display: flex; align-items: center; gap: 8px; min-height: 42px } .objs .obj { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 0 6px; border-radius: 8px } .objs .obj:hover { background: var(--hover) } .objs .obj b { font-weight: 500; overflow-wrap: anywhere } .objs .sbs { padding: 2px 0 16px 28px; animation: vopen .18s var(--ease) }
+@keyframes vopen { from { opacity: 0; transform: translateY(-4px) } }
+.objs .pair th { text-align: left; font-size: 13px; font-weight: 500; color: var(--text2) } .objs .pair thead th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .objs .pair td { padding: 7px 10px }
+/* El tiempo va hacia la derecha: lo que solo está a la izquierda se quitó y lo que solo está a la derecha es nuevo */
+.objs .pair td.add { background: var(--danger-tint) } .objs .pair td.drop { background: var(--add) }
+.vsql { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) } .vsql > div { display: flex; align-items: center; justify-content: space-between; gap: 12px } .vbody .vsql .code { max-height: none }
+.vlost { display: grid; gap: 4px } .vlost code { font: 12.5px var(--mono) } .vdone { display: grid; gap: 4px; justify-items: start } .vdone .btn { margin-left: -11px }
+textarea.vnote { height: 76px; padding: 8px 10px; resize: none }
+/* Panel estrecho: los dos lados, uno encima del otro */
+@container (max-width: 520px) {
+  .vbar { flex-wrap: wrap } .vbar .field { flex-basis: 100% } .vbar > .ib { display: none }
+  .objs .sbs { padding-left: 0 } .objs .pair thead { display: none } .objs .pair, .objs .pair tbody, .objs .pair tr, .objs .pair tr > * { display: block; width: auto !important; border-left: 0 } .objs .pair tr + tr { border-top: 1px solid var(--line) } .objs .pair tbody th { border: 0 }
+  .objs .pair td::before { content: 'Desde'; display: block; font-size: 12px; color: var(--text3) } .objs .pair td + td::before { content: 'Hasta' }
+}

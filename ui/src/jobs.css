@@ -1,0 +1,11 @@
+/* Anillo de avance de la barra superior */
+.jobsbox { flex: none; display: flex }
+.ring { flex: none; display: block; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round } .ring circle { stroke: var(--line2) } .ring path { stroke: currentColor; stroke-width: 1.6 }
+.ring .arc { stroke: var(--blue); transform: rotate(-90deg); transform-origin: center; transition: stroke-dasharray .3s linear } .ring.ok .arc, .ring path.ok { stroke: var(--ok) } .ring.error .arc, .ring path.error { stroke: var(--danger-t) } .ring.stop .arc { stroke: var(--text3) }
+.ring.wait .arc { stroke-linecap: butt; animation: turn 6s linear infinite } @keyframes turn { to { transform: rotate(270deg) } }
+/* Panel */
+.jobs { list-style: none; margin: 0; padding: 0; width: min(420px, calc(100vw - 14px)); overflow: auto; overscroll-behavior: contain }
+.jobs > li { display: grid; gap: 7px; padding: 12px 14px } .jobs > li + li { border-top: 1px solid var(--line) }
+.jobs .jh { display: flex; align-items: center; gap: 9px; min-height: 28px } .jobs .jh b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere }
+.jobs p { font-size: 13px; overflow-wrap: anywhere; user-select: text } .jobs .jn { display: flex; justify-content: space-between; gap: 14px; color: var(--text2); font-variant-numeric: tabular-nums } .jobs .jn span + span { flex: none }
+.jobs button:focus-visible { outline: 2px solid var(--focus) } .jobs .btn { width: auto; min-height: 28px; height: 28px; padding: 0 11px } .jobs .ib { width: 28px; min-height: 28px; padding: 0; justify-content: center }

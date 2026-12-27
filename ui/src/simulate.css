@@ -1,0 +1,16 @@
+/* Simulaciones */
+@media (max-height: 640px) { .simbar { padding-block: 5px } .simbar ~ .composer { max-height: 26vh } .simtools { padding-block: 4px } }
+@media (max-width: 1000px) { .simbar p span { display: none } }
+.simbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 9px 16px; background: var(--tint); border-bottom: 1px solid var(--line) }
+.simbar > svg { flex: none } .simbar .acts2 { display: flex; flex-wrap: wrap; gap: 8px } .simbar p { flex: 1 1 260px; min-width: 0; font-size: 13.5px } .simbar p b { font-weight: 600 }
+/* El mismo aire que la consulta normal */
+.simbar + .ai { margin: 12px 12px 10px } .simbar ~ .composer { margin: 0 12px } .simbar + .composer { margin-top: 12px } .simbar ~ .resizer.y { height: 14px; margin: 0 }
+.simout > .simfix { margin-bottom: 12px }
+.simnew { max-width: 720px; padding-top: 18px; display: grid; gap: 18px; align-content: start } .simnew h1 { font-size: 21px } .simnew .pick { display: grid; gap: 8px; justify-items: start }
+.simnew .list { width: 100%; max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); padding: 6px 12px } .simnew .list > div { display: flex; align-items: center; gap: 10px; min-height: 30px } .simnew .list span.dim { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap }
+.simnew .where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px } .simnew .go { display: flex; gap: 8px }
+.simtools { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--line) }
+.simout { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px } .simout > .note { margin-bottom: 10px }
+.simnotes { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 13px } .simnotes li { overflow-wrap: anywhere }
+.simsteps td:first-child { width: 60% } .simsteps code { font: 12.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden } .simsteps .bad { color: var(--danger); white-space: pre-wrap; overflow-wrap: anywhere } [data-theme=dark] .simsteps .bad { color: #ee958c }
+.simgrid { max-height: 40vh; margin: 10px 0 14px; display: flex; flex-direction: column } .simreview { display: grid; gap: 12px } .simreview .code { max-height: 220px; overflow: auto }

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Beavon",
+  "mainBinaryName": "beavon",
+  "identifier": "com.beavon.desktop",
+  "build": { "frontendDist": "ui/dist", "beforeBuildCommand": { "script": "npm run build", "cwd": "ui" } },
+  "app": {
+    "windows": [{ "title": "Beavon", "width": 1280, "height": 820, "minWidth": 820, "minHeight": 520, "visible": false, "backgroundColor": "#191919", "dragDropEnabled": true }],
+    "security": { "dangerousDisableAssetCspModification": ["style-src"], "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Axel Salazar",
+    "copyright": "© 2026 Axel Salazar. Todos los derechos reservados.",
+    "shortDescription": "Administrador visual de bases de datos",
+    "targets": ["nsis"],
+    "fileAssociations": [{ "ext": ["sql"], "name": "Beavon.sql", "description": "Archivo SQL", "role": "Editor" }, { "ext": ["beavon"], "name": "Beavon.proyecto", "description": "Proyecto de Beavon", "role": "Editor" }],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "nsis": {
+        "languages": ["Spanish"],
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/nsis/cabecera.bmp",
+        "sidebarImage": "installer/nsis/lateral.bmp",
+        "uninstallerIcon": "installer/nsis/desinstalar.ico",
+        "uninstallerHeaderImage": "installer/nsis/cabecera.bmp",
+        "installerHooks": "installer/nsis/hooks.nsh"
+      }
+    }
+  }
+}

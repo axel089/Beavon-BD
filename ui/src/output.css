@@ -1,0 +1,41 @@
+/* Salida */
+.outbar { flex: none; display: flex; align-items: center; gap: 9px; width: 100%; height: 32px; padding: 0 12px; border-top: 1px solid var(--line); background: var(--side); color: var(--text2); font-size: 13px; transition: background .12s, color .12s }
+.outbar:hover { background: var(--fill); color: var(--text) } .outbar:focus-visible { outline-offset: -2px } .outbar b { font-weight: 500 }
+.outbar code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12.5px var(--mono); color: var(--text3) } .outbar .err { color: var(--danger-t); font-weight: 500 } .outbar .ms { font-variant-numeric: tabular-nums }
+.output { position: relative; flex: none; min-height: 0; max-height: calc(100% - 120px); display: flex; flex-direction: column; border-top: 1px solid var(--line); background: var(--side); animation: outup .18s var(--ease) }
+@keyframes outup { from { opacity: 0; transform: translateY(10px) } }
+.output header { flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 8px 0 14px } .output header b { font-weight: 600 } .output .count { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.output .search { flex: 0 1 210px; margin: 0 6px 0 0 } .output .search input { height: 28px } .output .search svg { top: 7px }
+.inner-sw { display: flex; align-items: center; gap: 9px; margin-right: 6px; font-size: 13px; color: var(--text2); white-space: nowrap }
+.output ol { flex: 1; min-height: 0; overflow: auto; list-style: none; padding: 0 0 8px; outline: none; overflow-anchor: none }
+.q > div { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 0 14px; font-size: 13px } .q > div:hover { background: var(--hover) }
+.q time, .q .ms, .q .res { flex: none; color: var(--text3); font-variant-numeric: tabular-nums; white-space: nowrap } .q .res { text-align: right; min-width: 62px } .q .ms { display: flex; justify-content: flex-end; min-width: 60px; color: var(--text2) }
+.q .where { flex: 0 0 150px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .q .tag { flex: none; font-size: 12px }
+.sql1 { flex: 1; min-width: 60px; display: flex; align-items: center; gap: 5px; height: 28px; border-radius: 6px } .sql1 code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12.5px var(--mono) } .sql1 .chev { margin: 0; flex: none } .sql1 .chev.off { visibility: hidden }
+.output code i, .output pre i { font-style: normal } .output .k { color: var(--syn-key); font-weight: 600 } .output .s { color: var(--syn-str) } .output .n { color: var(--syn-num) } .output .c { color: var(--text3) } .output .t { color: var(--syn-type) }
+.q .ops { flex: none; display: flex; gap: 2px; opacity: 0; transition: opacity .12s } .q > div:hover .ops, .q > div:focus-within .ops { opacity: 1 } .q .ops .ib { width: 24px; height: 24px; border-radius: 6px }
+.q.inner .sql1 { opacity: .72 } .q.bad .res { color: var(--danger-t); font-weight: 500 } .q > p { padding: 0 14px 6px 256px; color: var(--danger-t); font-size: 13px; user-select: text; overflow-wrap: anywhere }
+.q > pre.code { margin: 2px 14px 8px 256px; max-height: 260px; animation: outopen .16s var(--ease) } @keyframes outopen { from { opacity: 0; transform: translateY(-4px) } }
+.output .none { position: static; padding: 28px 24px; text-align: center; color: var(--text3) }
+.tolast { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; border-radius: 9px; background: var(--side); box-shadow: var(--pop); animation: outup .16s var(--ease) }
+@media (max-width: 960px) { .q .where { display: none } .q > p { padding-left: 94px } .q > pre.code { margin-left: 94px } .output .count { display: none } .output .search { flex-basis: 140px } }
+
+/* Copiar a otra base */
+.tf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start }
+.tf > div { display: grid; gap: 14px; min-width: 0 } .tf h3 { font-size: 14px } .tf .sel { width: 100% }
+.tf-make { display: grid; grid-template-columns: 1fr 1fr; gap: 12px } .tf-kb { display: flex; align-items: center; gap: 8px } .tf-kb input:not([type=checkbox]) { width: 110px } .tf-kb span { color: var(--text2) }
+.what { display: grid; gap: 10px; min-width: 0 }
+.wh-list { position: relative; height: min(430px, calc(100vh - 330px)); min-height: 180px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 5px; background: var(--raised) }
+.wh-top { display: flex; align-items: center; position: sticky; top: -5px; z-index: 1; background: var(--raised) } .wh-top .wh { flex: 1; font-weight: 600 }
+.wh-open { flex: none; display: grid; place-items: center; width: 24px; height: 30px; border-radius: 7px } .wh-open:hover { background: var(--hover) } .wh-open .chev { margin: 0 }
+.wh { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 9px 0 6px; border-radius: 7px; transition: background .12s } .wh:hover { background: var(--hover) }
+.wh:not(.top) { height: 28px; margin-left: 24px; content-visibility: auto; contain-intrinsic-height: 28px }
+.wh svg { flex: none; color: var(--text3) } .wh:has(:checked, :indeterminate) svg { color: var(--blue) } .wh .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .wh:not(:has(:checked, :indeterminate)) .t { color: var(--text2) }
+.wh small { flex: none; font-size: 11.5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--text3) } .wh small.kb { min-width: 58px; padding: 0; margin: 0; text-align: right }
+.wh-none { padding: 6px 10px 8px 32px; font-size: 13px; color: var(--text3) }
+.wh-sum { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text2) } .wh-sum em { font-style: normal; color: var(--accent-t) } .wh-sum b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums }
+.tf .note { font-size: 13.5px } .tf .full { grid-column: 1 / -1 }
+.tf-do { list-style: none; padding: 0; display: grid; gap: 14px } .tf-do li > b { display: block; font-weight: 600; margin-bottom: 5px } .tf-do li.warn > b { color: var(--danger-t) } .tf-do p { color: var(--text2); overflow-wrap: anywhere; user-select: text }
+.tf-notes { padding-left: 18px; display: grid; gap: 4px; color: var(--text2); user-select: text; overflow-wrap: anywhere; font-size: 13.5px; max-height: 190px; overflow: auto }
+.tf-bar { height: 6px; border-radius: 3px; background: var(--well); overflow: hidden } .tf-bar i { display: block; height: 100%; border-radius: 3px; background: var(--blue); transform-origin: left; transition: transform .24s var(--ease) }
+@media (max-width: 720px) { .tf { grid-template-columns: minmax(0, 1fr) } }
